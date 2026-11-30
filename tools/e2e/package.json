@@ -11,10 +11,10 @@
     "@cucumber/cucumber": "13.3.0",
     "@korekaite/api-contracts": "workspace:*",
     "@korekaite/database": "workspace:*",
-    "@types/node": "26.6.10",
+    "@types/node": "26.6.11",
     "jsdom": "31.0.1",
     "playwright": "1.65.1",
     "typescript": "7.0.2",
-    "ws": "8.23.0"
+    "ws": "8.23.1"
   }
 }

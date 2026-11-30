@@ -32,10 +32,15 @@ test('全体収集はAPI生成と保持確認の準備を済ませてから結�
     'api-codegen',
     'prepare',
     'web-build',
+    'codex-docker',
     'tests',
   ]);
   expect(commands[3]).toMatchObject({ command: 'pnpm', args: ['--dir', 'apps/web', 'build:app'] });
   expect(commands[2]).toMatchObject({ command: 'pnpm', args: ['prepare:integration'] });
+  expect(commands[4]).toMatchObject({
+    command: process.execPath,
+    args: ['--test', 'tools/codex-docker/session.test.mjs'],
+  });
 });
 
 test('CLIの正常終了で4指標の集計を標準出力へ書く', async () => {

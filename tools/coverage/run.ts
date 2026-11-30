@@ -58,6 +58,11 @@ export async function main(
         args: ['--dir', 'apps/web', 'build:app'],
       },
       {
+        suite: 'codex-docker',
+        command: process.execPath,
+        args: ['--test', 'tools/codex-docker/session.test.mjs'],
+      },
+      {
         suite: 'tests',
         command: process.execPath,
         args: [

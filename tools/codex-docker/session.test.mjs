@@ -1,10 +1,68 @@
 import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { delimiter, join } from 'node:path';
 import { test } from 'node:test';
+import { fileURLToPath } from 'node:url';
 import { runSessionCommand } from './session.mjs';
 
 const sessionId = '216982b0-dead-4784-82b1-1e2e660459a3';
 const socket = 'unix:///tmp/local-docker.sock';
 const labelKey = 'io.github.teitei-tk.korekaite-shine.codex-session';
+const sessionPath = fileURLToPath(new URL('session.mjs', import.meta.url));
+
+function cliFixture(context) {
+  const directory = mkdtempSync(join(tmpdir(), 'codex-docker-'));
+  test.after(() => rmSync(directory, { recursive: true, force: true }));
+  const config = join(directory, '.config', 'korekaite-shine');
+  mkdirSync(config, { recursive: true });
+  const contextPath = join(config, 'docker-context');
+  if (context === 'directory') {
+    mkdirSync(contextPath);
+  } else if (context === 'configured') {
+    writeFileSync(contextPath, 'orbstack\n');
+  }
+  writeFileSync(
+    join(directory, 'docker'),
+    `#!/bin/sh
+set -eu
+test -z "\${DOCKER_HOST:-}"
+if [ "$1" = context ]; then
+  printf '%s\\n' '${socket}'
+else
+  printf '%s\\n' "$@"
+fi
+`,
+    { mode: 0o700 },
+  );
+  const overrideHome = `
+    import os from 'node:os';
+    import { syncBuiltinESMExports } from 'node:module';
+    os.homedir = () => ${JSON.stringify(directory)};
+    syncBuiltinESMExports();
+  `;
+  return (args, input) =>
+    spawnSync(
+      process.execPath,
+      [
+        '--import',
+        `data:text/javascript,${encodeURIComponent(overrideHome)}`,
+        sessionPath,
+        ...args,
+      ],
+      {
+        encoding: 'utf8',
+        input,
+        env: {
+          ...process.env,
+          PATH: `${directory}${delimiter}${process.env.PATH ?? ''}`,
+          CODEX_THREAD_ID: sessionId,
+          DOCKER_HOST: 'ssh://fixture.invalid',
+        },
+      },
+    );
+}
 
 test('指定したローカルコンテキストからセッションのラベル付きコンテナを起動する', () => {
   const calls = [];
@@ -201,4 +259,63 @@ test('一部の削除が失敗した後の手動再実行では残っている I
   assert.equal(cleanup(), second);
   assert.equal(cleanup(), '');
   assert.deepEqual(rmCalls, [[first, second], [second]]);
+});
+
+test('制限時間を使い切った場合は後続の Docker 操作を呼ばない', ({ mock }) => {
+  const now = mock.method(performance, 'now', () => 0);
+  const docker = mock.fn(() => {
+    now.mock.mockImplementation(() => 2500);
+    return socket;
+  });
+  assert.throws(
+    () =>
+      runSessionCommand(['cleanup'], {
+        readInput: () => JSON.stringify({ hook_event_name: 'SessionEnd', session_id: sessionId }),
+        readContext: () => 'orbstack',
+        docker,
+      }),
+    /制限時間を超えました/u,
+  );
+  assert.equal(docker.mock.callCount(), 1);
+});
+
+test('CLI は設定したソケットに接続し、環境変数の Docker ホストを渡さない', () => {
+  const cli = cliFixture('configured');
+  const result = cli(['run', 'alpine']);
+  assert.equal(result.status, 0, result.stderr);
+  assert.deepEqual(result.stdout.trim().split('\n'), [
+    '--host',
+    socket,
+    'run',
+    '--detach',
+    '--label',
+    `${labelKey}=${sessionId}`,
+    '--',
+    'alpine',
+  ]);
+});
+
+test('CLI は設定ファイルの欠落と読み取りエラーを報告する', () => {
+  const missing = cliFixture('missing')(['run', 'alpine']);
+  assert.equal(missing.status, 1);
+  assert.match(missing.stderr, /Docker コンテキストを .* に設定してください/u);
+  const unreadable = cliFixture('directory')(['run', 'alpine']);
+  assert.equal(unreadable.status, 1);
+  assert.match(unreadable.stderr, /EISDIR/u);
+});
+
+test('CLI は引数が不正な場合に使い方を標準エラーへ出す', () => {
+  const cli = cliFixture('configured');
+  for (const args of [[], ['run'], ['cleanup', '--invalid', sessionId], ['cleanup', '--session']]) {
+    const result = cli(args);
+    assert.equal(result.status, 1);
+    assert.match(result.stderr, /使い方/u);
+  }
+});
+
+test('CLI は標準入力から SessionEnd を読む', () => {
+  const cli = cliFixture('configured');
+  const result = cli(['cleanup'], '{"hook_event_name":"Stop"}');
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /SessionEnd フックの入力が必要です/u);
 });

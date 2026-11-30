@@ -34,7 +34,7 @@ task hooks:install
 
 既存の秘密値検査を維持するため、pre-commitでは`git secrets --pre_commit_hook`も実行します。`git-secrets`を利用可能にし、既存の検出ルールを維持してください。Lefthook導入時に既存pre-commitは`pre-commit.old`へ退避されますが、検査自体はLefthookのコマンドとして実行します。既存のcommit-msg・prepare-commit-msgフックは変更しません。`git secrets --install --force`でpre-commitを上書きしないでください。
 
-npmのLefthook依存は2.2.3に固定しています。2026年10月24日の導入時は、2.2.2がpnpmの`trustPolicy: no-downgrade`に拒否されたため、保護設定を維持したまま2.2.1を採用しました。[公式のインストール手順](https://lefthook.dev/usage/commands/install/)に沿って、CIではなく開発者のcloneでフックを有効化します。
+npmのLefthook依存の固定版は、ルートの[依存宣言](../../package.json)を参照してください。2026年10月24日の導入時は、2.2.2がpnpmの`trustPolicy: no-downgrade`に拒否されたため、保護設定を維持したまま2.2.1を採用しました。[公式のインストール手順](https://lefthook.dev/usage/commands/install/)に沿って、CIではなく開発者のcloneでフックを有効化します。
 
 ## 検査する内容
 

@@ -14,6 +14,7 @@ export const coverageSuites = [
   'api-codegen',
   'prepare',
   'web-build',
+  'codex-docker',
   'tests',
 ];
 const shardNumbers = [1, 2, 3, 4];

@@ -281,6 +281,7 @@ test('期限から30秒の猶予後に一度だけ再試行待ちへ回復し、
   await rm(dirname(config.artifactDirectory), { recursive: true, force: true });
 }, 60_000);
 
+// 2回のランタイム起動と実時間30秒のQueue再配送を含め、再起動系の結合テストと同じ上限にする。
 test('停止した評価の期限切れ実行権を、再起動後のscheduledで回復する', async () => {
   const config = resolveRuntime({
     repositoryRoot,
@@ -380,4 +381,4 @@ test('停止した評価の期限切れ実行権を、再起動後のscheduled�
   }
 
   await rm(dirname(config.artifactDirectory), { recursive: true, force: true });
-}, 90_000);
+}, 180_000);

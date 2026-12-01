@@ -1,5 +1,22 @@
 [
   {
+    "files": [
+      "apps/evaluation/tests/consume-renewal.test.ts",
+      "apps/evaluation/tests/database-connection.test.ts",
+      "apps/evaluation/tests/diagnostic-consume-errors.test.ts",
+      "apps/evaluation/tests/dispatch-guards.test.ts",
+      "apps/evaluation/tests/recovery-errors.test.ts",
+      "apps/evaluation/tests/repository-confirmation.test.ts",
+      "apps/web/tests/diagnostics.test.ts",
+      "packages/database/testing/sqlite.ts",
+      "tools/ai-review/isolation/startup.test.ts"
+    ],
+    "rules": {
+      "typescript/no-unsafe-class-instance-assignment": "off"
+    },
+    "reason": "D1・Drizzle・HTTPの実体を用意せず、必要な振る舞いだけを再現するテスト用の偽実装を使用する。"
+  },
+  {
     "files": ["tools/e2e/tests/media.test.mjs"],
     "rules": {
       "class-methods-use-this": "off"

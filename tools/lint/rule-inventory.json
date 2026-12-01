@@ -3604,6 +3604,13 @@
     "reason": "通常は有効。外部API・実行環境・テストの契約上必要な具体的な適用範囲と理由をscoped-exceptions.jsonに記録し、設定と双方向に照合する。"
   },
   {
+    "rule": "typescript/no-unsafe-class-instance-assignment",
+    "category": "suspicious",
+    "typeAware": true,
+    "status": "scoped",
+    "reason": "通常は有効。実行環境や外部ライブラリのクラスを代替するテスト用の偽実装に限り、scoped-exceptions.jsonの対象ファイルで除外する。"
+  },
+  {
     "rule": "typescript/no-unsafe-declaration-merging",
     "category": "correctness",
     "typeAware": false,

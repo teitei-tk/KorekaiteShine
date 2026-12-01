@@ -253,6 +253,22 @@
   "overrides": [
     {
       "files": [
+        "apps/evaluation/tests/consume-renewal.test.ts",
+        "apps/evaluation/tests/database-connection.test.ts",
+        "apps/evaluation/tests/diagnostic-consume-errors.test.ts",
+        "apps/evaluation/tests/dispatch-guards.test.ts",
+        "apps/evaluation/tests/recovery-errors.test.ts",
+        "apps/evaluation/tests/repository-confirmation.test.ts",
+        "apps/web/tests/diagnostics.test.ts",
+        "packages/database/testing/sqlite.ts",
+        "tools/ai-review/isolation/startup.test.ts"
+      ],
+      "rules": {
+        "typescript/no-unsafe-class-instance-assignment": "off"
+      }
+    },
+    {
+      "files": [
         "**/*.test.ts",
         "**/*.test.tsx",
         "**/tests/**/*.ts",

@@ -38,7 +38,7 @@ jobs:
       - uses: actions/checkout@v7.0.1
         with:
           repository: openai/codex-action
-          ref: bdf19a4a223ec2549a3e2274a0cf61556bc07675
+          ref: 306c6a196a99dcc6582530c396a19d2672d5e9ec
           path: .official-codex-action
           persist-credentials: false
       - uses: flatt-security/setup-takumi-guard-npm@v1.4.0
@@ -175,7 +175,7 @@ jobs:
         if: vars.AI_REVIEW_MODE == 'review'
         with:
           repository: openai/codex-action
-          ref: bdf19a4a223ec2549a3e2274a0cf61556bc07675
+          ref: 306c6a196a99dcc6582530c396a19d2672d5e9ec
           path: .official-codex-action
           persist-credentials: false
       - uses: flatt-security/setup-takumi-guard-npm@v1.4.0

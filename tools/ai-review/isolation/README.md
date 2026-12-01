@@ -4,7 +4,7 @@
 
 ## 検査範囲
 
-固定版Action v1.13の`dist/main.js run-codex-exec`を改変せず実行し、`unprivileged-user`によるUID切替と環境非継承を観測します。Actionが起動する`codex`だけを検査用fixtureへ差し替え、その内側で公式CLI 0.164.0の`codex sandbox --permission-profile :read-only`を実行します。モデルによるコマンド選択に依存せず禁止操作を試すための構成です。
+固定版Action v1.14の`dist/main.js run-codex-exec`を改変せず実行し、`unprivileged-user`によるUID切替と環境非継承を観測します。Actionが起動する`codex`だけを検査用fixtureへ差し替え、その内側で公式CLI 0.164.0の`codex sandbox --permission-profile :read-only`を実行します。モデルによるコマンド選択に依存せず禁止操作を試すための構成です。
 
 - 模擬OIDC・GitHub・OpenAI資格情報と`CODEX_HOME`が、空文字も含め専用ユーザーへ渡らないこと。
 - 模擬資格情報ファイル、親プロセスの環境・メモリを読めず、sudoへ昇格できないこと。
@@ -90,7 +90,7 @@ PR #42のマージ後、[mainでの再実行](https://github.com/teitei-tk/Korek
 pnpm --dir tools/ai-review build:isolation --outDir /tmp/ai-review-isolation-compiled
 ```
 
-Node 26.12.1、sudo、bubblewrap、`/usr/local/bin/codex`、`/usr/local/bin/node`を持つ廃棄可能なLinux環境を用意します。Actionの固定コミットは`bdf19a4a223ec2549a3e2274a0cf61556bc07675`です。CLI配布物のSHA-256はaarch64版が`29a507a2a3fd8f6cd94b96b762d281d299d15d7902dee6132d314b78cf9108eb`、x86_64版がWorkflow記載の値です。検査コードと公式配布物だけを読み取り専用で持ち込みます。
+Node 26.12.1、sudo、bubblewrap、`/usr/local/bin/codex`、`/usr/local/bin/node`を持つ廃棄可能なLinux環境を用意します。Actionの固定コミットは`306c6a196a99dcc6582530c396a19d2672d5e9ec`です。CLI配布物のSHA-256はaarch64版が`29a507a2a3fd8f6cd94b96b762d281d299d15d7902dee6132d314b78cf9108eb`、x86_64版がWorkflow記載の値です。検査コードと公式配布物だけを読み取り専用で持ち込みます。
 
 環境内でrootとして、次を実行します。
 

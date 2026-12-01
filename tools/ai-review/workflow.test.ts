@@ -57,10 +57,9 @@ it('Draft解除時にも通常CIと監視を同時に起動する', () => {
     expect(workflow(name)).toContain('types: [opened, synchronize, reopened, ready_for_review]');
   }
 });
-it('通常生成も公式Actionと隔離境界を使い、同じ成果物を投稿再開する', () => {
+it('通常生成は隔離境界を使い、同じ成果物を投稿再開する', () => {
   const backend = workflow('ai-review');
   const [generate] = backend.split('\n  generate:')[1].split('\n  publish:');
-  expect(generate).toContain('uses: openai/codex-action@v1.13');
   expect(generate).toContain('safety-strategy: unprivileged-user');
   expect(generate).toContain('sandbox: read-only');
   expect(generate).toContain('output-schema-file: /opt/ai-review/context/schema.json');
@@ -68,6 +67,27 @@ it('通常生成も公式Actionと隔離境界を使い、同じ成果物を投�
   expect(generate).toContain('/ai-review-material/review-v2.json');
   expect(generate).not.toMatch(/orchestrate.ts|budget-result.json|tools\/ai-review-retired/u);
   expect(backend).toContain('cancel-in-progress: false');
+});
+
+it('公式Actionの検証用checkoutを実行版と同じコミットに固定する', () => {
+  const lock = readFileSync(
+    new URL('../../.github/workflows/actions.lock', import.meta.url),
+    'utf8',
+  );
+  const backend = workflow('ai-review');
+  const definitions = ['generate', 'wif-validation'].map(
+    (job) => backend.split(`\n  ${job}:`)[1].split(/\n {2}[a-z-]+:/u)[0],
+  );
+  for (const definition of [...definitions, workflow('ai-review-isolation')]) {
+    const action = /^ {8}uses: (?<action>openai\/codex-action@v1\.\d+(?:\.\d+)?)$/mu.exec(
+      definition,
+    )?.groups?.action;
+    expect(action).toBeDefined();
+    const entry = lock.split(`\n    '${action}':\n`)[1]?.split(/\n {4}\S/u)[0] ?? '';
+    const commit = /^ {8}commit: 'sha1-(?<commit>[a-f0-9]{40})'$/mu.exec(entry)?.groups?.commit;
+    expect(commit).toBeDefined();
+    expect(definition).toContain(`repository: openai/codex-action\n          ref: ${commit}\n`);
+  }
 });
 
 it('失敗通知は終了イベントから信頼済みコードだけで実行し、OIDC権限を持たない', () => {

@@ -220,6 +220,7 @@ jobs:
       contents: read
       actions: read
     outputs:
+      playwright_image: ${{ steps.playwright.outputs.image }}
       matrix: ${{ steps.plan.outputs.matrix }}
       has_tests: ${{ steps.plan.outputs.has_tests }}
     steps:
@@ -227,6 +228,9 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 0
+      - name: Read pinned Playwright image
+        id: playwright
+        run: python3 tools/e2e/playwright-image.py >> "$GITHUB_OUTPUT"
       - uses: flatt-security/setup-takumi-guard-npm@v1.4.0
       - uses: pnpm/action-setup@v6.1.1
         with:
@@ -292,7 +296,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     container:
-      image: ${{ matrix.runnerClass == 'e2e' && 'mcr.microsoft.com/playwright:v1.65.1-noble@sha256:1507cbfc550a63a6b7396791ca4f00df17beb56342d2447b3f106c306f525579' || '' }}
+      image: ${{ matrix.runnerClass == 'e2e' && needs.test-plan.outputs.playwright_image || '' }}
       options: --init --shm-size=1g
     defaults:
       run:

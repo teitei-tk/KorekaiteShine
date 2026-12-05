@@ -7,7 +7,19 @@ permissions:
   contents: read
 
 jobs:
+  image:
+    runs-on: ubuntu-latest
+    outputs:
+      playwright_image: ${{ steps.playwright.outputs.image }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - name: Read pinned Playwright image
+        id: playwright
+        run: python3 tools/e2e/playwright-image.py >> "$GITHUB_OUTPUT"
   exploration:
+    needs: image
     name: Exploration (${{ matrix.target }})
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -16,7 +28,7 @@ jobs:
       matrix:
         target: [preparation, history]
     container:
-      image: mcr.microsoft.com/playwright:v1.65.1-noble@sha256:1507cbfc550a63a6b7396791ca4f00df17beb56342d2447b3f106c306f525579
+      image: ${{ needs.image.outputs.playwright_image }}
       options: --init --shm-size=1g
     defaults:
       run:

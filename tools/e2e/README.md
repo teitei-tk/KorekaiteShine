@@ -4,6 +4,12 @@
 
 [会話・復帰](features/voice-interview.feature)、[質問操作と割り込み](features/voice-questions.feature)、[タブ間の引き継ぎ](features/voice-takeover.feature)の受け入れ条件をCucumberが直接実行する。シナリオを追加するときは対応するfeatureを先に編集する。PRでは外部の音声AIをローカルのWebSocketサーバーに接続し、開始と手動再接続には同じステップで実AIを使うプロファイルも用意している。
 
+## Playwright の更新
+
+Dependabot は平日9時（日本時間）に npm パッケージと公式 Noble イメージを確認し、`playwright` グループの PR に依存宣言、共有ロック、[Dockerfile](Dockerfile)の更新をまとめる。通常 CI と探索 CI は、この Dockerfile の `FROM` にあるタグと digest を直接使う。
+
+npm とイメージの公開に時間差がある場合、片方の更新だけで PR が作られることがある。CI はコンテナ起動前にパッケージとタグの版、公式イメージ名、digest の形式を確認し、版ずれを検出する。E2E でイメージ内の実際の版と Chromium の起動も確認する。
+
 ## 実行
 
 ルートで依存をインストールし、対象アプリのTypeSpec契約を生成してから実行する。音声面接のある作業ツリーで実行する場合は次の手順を使う。

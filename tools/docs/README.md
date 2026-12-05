@@ -93,6 +93,8 @@ npmの設定はルートの共有ロックファイルを起点にします。�
 
 2026年10月24日の[GitHub公式の対応表](https://docs.github.com/en/code-security/reference/supply-chain-security/dependabot-options-reference#package-ecosystem)にはpnpm v7〜v10が掲載されており、本リポジトリのpnpm 12.15.0は対応表にありません。設定をデフォルトブランチへ反映した後、Dependabotの実行ログでマニフェストの検出とロック更新の成否を確認してください。現時点ではpnpm 12での自動更新は未検証です。
 
+Playwright の通常更新は、Dependabot の npm・Docker 共通グループがパッケージと CI イメージを同じ PR にまとめます。[E2E の更新手順](../e2e/README.md#playwright-の更新)を参照してください。
+
 Actions更新PRでは`uses:`と[Actionsのロック](#actionsのロック)を合わせて確認します。`actions.lock`が更新されていなければ、PRのブランチで`gh actions-lock`と`gh actions-lock --verify`を実行し、生成結果を同じPRへ追加します。ロック検証が通るまでマージしません。
 
 `.node-version`のNode.js、`packageManager`のpnpm本体、シェル内で固定した`gh-actions-lock`の版は、この設定による自動更新を保証しません。これらは関連設定と互換性を確認して別途更新します。更新PRは`pnpm check`とActionsロック検証の成功後にレビューします。

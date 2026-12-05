@@ -1,5 +1,12 @@
 version: 2
 
+multi-ecosystem-groups:
+  playwright:
+    schedule:
+      interval: daily
+      time: '09:00'
+      timezone: Asia/Tokyo
+
 updates:
   # ルートの共有ロックと、apps/*・tools/*のワークスペースを対象にする。
   - package-ecosystem: npm
@@ -9,7 +16,29 @@ updates:
       time: '09:00'
       timezone: Asia/Tokyo
     open-pull-requests-limit: 10
+    # 通常更新の重複を避ける。Playwright は下の npm・Docker 共通グループで更新する。
+    ignore:
+      - dependency-name: playwright
+        update-types:
+          - version-update:semver-major
+          - version-update:semver-minor
+          - version-update:semver-patch
     # pnpm側の公開後24時間の待機方針に合わせる。
+    cooldown:
+      default-days: 1
+
+  # pnpm の共有ロックは親ディレクトリから取得する。
+  - package-ecosystem: npm
+    directory: /tools/e2e
+    patterns: [playwright]
+    multi-ecosystem-group: playwright
+    cooldown:
+      default-days: 1
+
+  - package-ecosystem: docker
+    directory: /tools/e2e
+    patterns: ['*playwright']
+    multi-ecosystem-group: playwright
     cooldown:
       default-days: 1
 

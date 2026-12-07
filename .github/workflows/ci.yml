@@ -75,7 +75,7 @@ jobs:
         if: steps.changes.outputs.required == 'true'
         with:
           package_json_file: package.json
-      - uses: actions/setup-node@v7.1.0
+      - uses: actions/setup-node@v7.2.0
         if: steps.changes.outputs.required == 'true'
         with:
           node-version-file: .node-version
@@ -118,7 +118,7 @@ jobs:
       - uses: pnpm/action-setup@v6.1.1
         with:
           package_json_file: package.json
-      - uses: actions/setup-node@v7.1.0
+      - uses: actions/setup-node@v7.2.0
         with:
           node-version-file: .node-version
           package-manager-cache: false
@@ -154,7 +154,7 @@ jobs:
       - uses: pnpm/action-setup@v6.1.1
         with:
           package_json_file: package.json
-      - uses: actions/setup-node@v7.1.0
+      - uses: actions/setup-node@v7.2.0
         with:
           node-version-file: .node-version
           package-manager-cache: false
@@ -188,7 +188,7 @@ jobs:
       - uses: pnpm/action-setup@v6.1.1
         with:
           package_json_file: package.json
-      - uses: actions/setup-node@v7.1.0
+      - uses: actions/setup-node@v7.2.0
         with:
           node-version-file: .node-version
           package-manager-cache: false
@@ -231,7 +231,7 @@ jobs:
       - uses: pnpm/action-setup@v6.1.1
         with:
           package_json_file: package.json
-      - uses: actions/setup-node@v7.1.0
+      - uses: actions/setup-node@v7.2.0
         with:
           node-version-file: .node-version
           package-manager-cache: false
@@ -306,7 +306,7 @@ jobs:
       - uses: pnpm/action-setup@v6.1.1
         with:
           package_json_file: package.json
-      - uses: actions/setup-node@v7.1.0
+      - uses: actions/setup-node@v7.2.0
         with:
           node-version-file: .node-version
           package-manager-cache: false
@@ -374,7 +374,7 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 0
-      - uses: actions/setup-node@v7.1.0
+      - uses: actions/setup-node@v7.2.0
         with:
           node-version-file: .node-version
           package-manager-cache: false

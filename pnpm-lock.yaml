@@ -509,8 +509,8 @@ importers:
   tools/e2e:
     devDependencies:
       '@antithesishq/bombadil':
-        specifier: 0.8.0
-        version: 0.8.0
+        specifier: 0.8.1
+        version: 0.8.1
       '@cucumber/cucumber':
         specifier: 13.3.0
         version: 13.3.0
@@ -572,8 +572,8 @@ importers:
 
 packages:
 
-  '@antithesishq/bombadil@0.8.0':
-    resolution: {integrity: sha512-BVMjC4vDR2wOhSS0uWMiS3KqVWb8Y9BdN+KiJwBSXi7+vZ5HkLkBfTCk83Dal5E0Evb3wSOT46SFxLgNCGXbmQ==}
+  '@antithesishq/bombadil@0.8.1':
+    resolution: {integrity: sha512-Te7Xa2VfQiZI93yY7trWh76xOzUQZRjOGRGxY38c2lHax0Z0blaf+PQO/0yAEUApv9rGSG0SJKv7rtRxsUVXQg==}
     hasBin: true
 
   '@apidevtools/json-schema-ref-parser@11.9.3':
@@ -4850,7 +4850,7 @@ packages:
 
 snapshots:
 
-  '@antithesishq/bombadil@0.8.0': {}
+  '@antithesishq/bombadil@0.8.1': {}
 
   '@apidevtools/json-schema-ref-parser@11.9.3':
     dependencies:

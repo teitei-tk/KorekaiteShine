@@ -11,7 +11,7 @@ workflows:
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-node@v7.1.0'
         - 'flatt-security/setup-takumi-guard-npm@v1.4.0'
-        - 'openai/codex-action@v1.14'
+        - 'openai/codex-action@v1.15'
         - 'pnpm/action-setup@v6.1.1'
     '.github/workflows/ai-review-notify.yml':
         - 'actions/checkout@v7.0.1'
@@ -23,7 +23,7 @@ workflows:
         - 'actions/setup-node@v7.1.0'
         - 'actions/upload-artifact@v7.0.2'
         - 'flatt-security/setup-takumi-guard-npm@v1.4.0'
-        - 'openai/codex-action@v1.14'
+        - 'openai/codex-action@v1.15'
         - 'pnpm/action-setup@v6.1.1'
     '.github/workflows/ci-exploration.yml':
         - 'actions/checkout@v7.0.1'
@@ -78,9 +78,9 @@ dependencies:
         commit: 'sha1-14f07d0cbc739b42a1b7c70a04c2b84cd1318ddd'
         owner_id: 88821409
         repo_id: 1160374496
-    'openai/codex-action@v1.14':
-        ref: 'v1.14'
-        commit: 'sha1-306c6a196a99dcc6582530c396a19d2672d5e9ec'
+    'openai/codex-action@v1.15':
+        ref: 'v1.15'
+        commit: 'sha1-7c536bb5d85a1862fb9196883f1e73ac7f857114'
         owner_id: 14957082
         repo_id: 1068091251
         uses:
